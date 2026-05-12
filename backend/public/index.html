@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Live Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Presidential Election 2026 &middot; Live</h1>
+    <div class="meta">
+      <span id="status">Connecting…</span>
+      <span id="elapsed"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card hero-leader">
+        <div class="card-label">Current Leader</div>
+        <div id="leader-name" class="leader-name">—</div>
+        <div id="leader-party" class="leader-party"></div>
+        <div id="leader-margin" class="leader-margin"></div>
+      </div>
+      <div class="card hero-stat">
+        <div class="card-label">Reporting</div>
+        <div id="reporting-pct" class="big-number">0%</div>
+        <div id="reporting-detail" class="card-sub"></div>
+      </div>
+      <div class="card hero-stat">
+        <div class="card-label">Turnout</div>
+        <div id="turnout-pct" class="big-number">0%</div>
+        <div id="turnout-detail" class="card-sub"></div>
+      </div>
+      <div class="card hero-stat">
+        <div class="card-label">Total Votes</div>
+        <div id="total-votes" class="big-number">0</div>
+        <div class="card-sub">Counted so far</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Vote Share by Candidate</h2>
+      <div id="bars"></div>
+    </section>
+
+    <section class="card">
+      <h2>Vote Share Trend</h2>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <h2>Regional Breakdown</h2>
+        <table id="regional-table">
+          <thead>
+            <tr><th>Region</th><th>Leader</th><th>Margin</th><th>Reporting</th><th>Turnout</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Demographic Breakdown</h2>
+        <div id="demographics"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
